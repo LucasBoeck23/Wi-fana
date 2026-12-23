@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wi-fana</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23338ced' stroke-width='2.5' stroke-linecap='round'><path d='M3 9.5a13 13 0 0 1 18 0M6.5 13.5a8 8 0 0 1 11 0'/><circle cx='12' cy='18' r='1.2' fill='%23338ced'/></svg>" />
+  <link rel="stylesheet" href="lib/flatpickr.min.css" />
+  <link rel="stylesheet" href="painel.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>Wi-fana</h1>
+    <label class="campo">
+      <span>Rede</span>
+      <select id="seletorRede"></select>
+    </label>
+    <p class="atualizado" id="atualizado" role="status">Carregando…</p>
+  </header>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+
+  <section class="resumo" id="resumo" data-nivel="nenhum" aria-label="Situação da rede">
+    <svg class="sinal" viewBox="0 0 120 92" aria-hidden="true">
+      <circle class="onda" cx="60" cy="80" r="8" />
+      <path class="arco" d="M12 38a68 68 0 0 1 96 0" />
+      <path class="arco" d="M27 53a47 47 0 0 1 66 0" />
+      <path class="arco" d="M42 67a26 26 0 0 1 36 0" />
+      <circle class="ponto" cx="60" cy="80" r="6" />
+    </svg>
+    <div class="veredito">
+      <h2 id="nomeRede">—</h2>
+      <p><span class="selo" id="selo">Aguardando dados</span> <span id="motivo"></span></p>
+    </div>
+    <dl class="detalhes">
+      <div><dt>Roteador</dt><dd id="infoRoteador">—</dd></div>
+      <div><dt>SNR</dt><dd id="infoSnr">—</dd></div>
+      <div><dt>Frequência</dt><dd id="infoFreq">—</dd></div>
+      <div><dt>Tx power</dt><dd id="infoTx">—</dd></div>
+      <div><dt>TTL</dt><dd id="infoTtl">—</dd></div>
+    </dl>
+  </section>
+
+  <div class="filtros">
+    <div class="periodos" role="group" aria-label="Período">
+      <button type="button" data-min="30" aria-pressed="true">30 min</button>
+      <button type="button" data-min="60" aria-pressed="false">1 h</button>
+      <button type="button" data-min="360" aria-pressed="false">6 h</button>
+      <button type="button" data-min="1440" aria-pressed="false">1 dia</button>
+      <button type="button" data-min="10080" aria-pressed="false">1 semana</button>
+    </div>
+    <div class="intervalo">
+      <input id="inputDe" placeholder="De" aria-label="Início do período" readonly />
+      <input id="inputAte" placeholder="Até" aria-label="Fim do período" readonly />
+    </div>
+    <p id="passo"></p>
+    <button type="button" id="btnTabela" aria-pressed="false">Ver tabela</button>
+  </div>
+
+  <main class="graficos" id="graficos"></main>
+  <div class="tabela" id="tabela" hidden><table><thead></thead><tbody></tbody></table></div>
+
+  <div id="dica" role="tooltip" hidden></div>
+
+  <script src="lib/chart.umd.js"></script>
+  <script src="lib/anime.min.js"></script>
+  <script src="lib/flatpickr.min.js"></script>
+  <script src="lib/flatpickr.pt.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>

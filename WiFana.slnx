@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Project Path="Dominio/Dominio.csproj" />
+  <Project Path="Servico/Servico.csproj" />
+  <Project Path="Infraestrutura/Infraestrutura.csproj" />
+</Solution>
